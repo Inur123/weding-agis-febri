@@ -1,0 +1,12 @@
+@supports not (height: 100svh) {
+    .cover-editorial,
+    .cover-visual,
+    .hero-scenic-section {
+        min-height: 100vh;
+    }
+
+    .cover-visual,
+    .invitation-aside {
+        height: 100vh;
+    }
+}
