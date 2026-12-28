@@ -14,7 +14,7 @@ test('dashboard routes use the local root path', function () {
 test('local root opens the login page without a client prefix', function () {
     $this->get('/')->assertRedirect('/login');
     $this->get('/login')->assertOk();
-    $this->get('/febri-agis/login')->assertNotFound();
+    $this->get('/agis-febri/login')->assertNotFound();
 });
 
 test('guests are redirected to the login page', function () {

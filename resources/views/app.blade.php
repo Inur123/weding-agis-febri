@@ -15,7 +15,6 @@
             $invitationGuestName = data_get($page, 'props.guestName');
             $invitationCoverImage = InvitationAssets::coverImageUrl();
             $invitationShareImage = InvitationAssets::shareImageUrl();
-            $invitationScenicImage = InvitationAssets::scenicImageUrl();
             $invitationCouplePortrait = InvitationAssets::couplePortraitUrl();
             $invitationStyles = InvitationAssets::styleUrls();
         @endphp
@@ -25,7 +24,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="color-scheme" content="light only">
         <meta name="supported-color-schemes" content="light">
-        <meta name="theme-color" content="{{ $isPublicInvitation ? '#faf5ee' : '#ffffff' }}">
+        <meta name="theme-color" content="{{ $isPublicInvitation ? '#0d0c0f' : '#ffffff' }}">
 
         {{-- Force light mode across all devices and prevent OS/browser dark mode overrides --}}
         <script>
@@ -50,29 +49,28 @@
 
         <style>
             #app-load-error[hidden] { display: none; }
-            #app-load-error { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 20px; background: #faf5ee; color: #38241f; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; box-sizing: border-box; }
+            #app-load-error { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 20px; background: #0d0c0f; color: #f3ede2; font-family: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; box-sizing: border-box; }
             #app-load-error *, #app-load-error *::before, #app-load-error *::after { box-sizing: border-box; }
-            #app-load-error > div { width: 100%; max-width: 448px; padding: 40px 28px; border: 1px solid #d7bfa6; border-radius: 16px; background: #fffdf9; box-shadow: 0 18px 50px rgba(82, 13, 23, .08); }
-            #app-load-error .error-rule { width: 48px; height: 4px; margin-bottom: 32px; border-radius: 99px; background: #6f1622; }
-            #app-load-error .error-eyebrow { margin: 0; color: #6f1622; font-size: 12px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; }
-            #app-load-error h1 { margin: 20px 0 0; font-family: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif; font-size: 24px; font-weight: 600; line-height: 1.25; }
-            #app-load-error .error-description { margin: 12px 0 0; color: #745a50; font-size: 14px; line-height: 28px; }
-            #app-load-error a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 20px; color: #6f1622; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-            #app-load-error a:focus-visible { outline: 2px solid #6f1622; outline-offset: 3px; }
+            #app-load-error > div { width: 100%; max-width: 448px; padding: 40px 28px; border: 1px solid #2b262a; border-radius: 14px; background: #151317; box-shadow: 0 24px 64px rgba(0, 0, 0, .55); }
+            #app-load-error .error-rule { width: 48px; height: 2px; margin-bottom: 32px; border-radius: 99px; background: #c8a46e; }
+            #app-load-error .error-eyebrow { margin: 0; color: #c8a46e; font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; }
+            #app-load-error h1 { margin: 20px 0 0; font-family: 'Cormorant Garamond', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif; font-size: 28px; font-weight: 500; line-height: 1.2; color: #f7f1e6; }
+            #app-load-error .error-description { margin: 12px 0 0; color: #a9a196; font-size: 14px; line-height: 26px; }
+            #app-load-error a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 20px; color: #d6b682; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+            #app-load-error a:focus-visible { outline: 2px solid #c8a46e; outline-offset: 3px; }
             @media (min-width: 640px) {
                 #app-load-error > div { padding-right: 40px; padding-left: 40px; }
             }
         </style>
 
         @if ($isPublicInvitation)
-            <link rel="preload" as="image" href="{{ $invitationScenicImage }}" fetchpriority="high">
             <link rel="preload" as="image" href="{{ $invitationCoverImage }}" fetchpriority="high">
             <link rel="preload" as="image" href="{{ $invitationCouplePortrait }}">
             <link rel="stylesheet" href="{{ $invitationStyles['style'] }}" data-inertia="invitation-style">
             <link rel="stylesheet" href="{{ $invitationStyles['compat'] }}" data-inertia="invitation-compat">
             <style>
                 html, body {
-                    background-color: #faf5ee;
+                    background-color: #0d0c0f;
                     color-scheme: light;
                     color-scheme: only light;
                 }
@@ -87,8 +85,8 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    background: #faf5ee;
-                    color: #6f1622;
+                    background: #0d0c0f;
+                    color: #e7decb;
                     opacity: 1;
                     transition: opacity 250ms ease, visibility 250ms ease;
                 }
@@ -108,8 +106,8 @@
                     width: 38px;
                     height: 38px;
                     margin: 0 auto 14px;
-                    border: 2px solid #d7bfa6;
-                    border-top-color: #6f1622;
+                    border: 1.5px solid rgba(200, 164, 110, 0.25);
+                    border-top-color: #c8a46e;
                     border-radius: 50%;
                     animation: invitation-loader-spin 800ms linear infinite;
                 }
@@ -117,9 +115,10 @@
                 .invitation-boot-loader__label {
                     margin: 0;
                     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-                    font-size: 12px;
-                    letter-spacing: 0.18em;
+                    font-size: 11px;
+                    letter-spacing: 0.24em;
                     text-transform: uppercase;
+                    color: #c8a46e;
                 }
 
                 @keyframes invitation-loader-spin {
@@ -167,14 +166,14 @@
         <link rel="apple-touch-icon" href="{{ $invitationCoverImage }}">
 
         {{-- Open Graph Meta Tags untuk WhatsApp/Facebook --}}
-        <meta property="og:title" content="Undangan Pernikahan Febri & Agis" />
-        <meta property="og:description" content="{{ is_string($invitationGuestName) ? "Kepada Yth. {$invitationGuestName}, kami mengundang Anda untuk menghadiri pernikahan Febri & Agis." : 'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri pernikahan Febri & Agis.' }}" />
+        <meta property="og:title" content="Undangan Pernikahan Agis & Febri" />
+        <meta property="og:description" content="{{ is_string($invitationGuestName) ? "Kepada Yth. {$invitationGuestName}, kami mengundang Anda untuk menghadiri pernikahan Agis & Febri." : 'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri pernikahan Agis & Febri.' }}" />
         <meta property="og:image" content="{{ $invitationShareImage }}" />
         <meta property="og:image:secure_url" content="{{ $invitationShareImage }}" />
         <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="832" />
-        <meta property="og:image:height" content="1248" />
-        <meta property="og:image:alt" content="Ilustrasi undangan pernikahan Febri dan Agis" />
+        <meta property="og:image:width" content="833" />
+        <meta property="og:image:height" content="1280" />
+        <meta property="og:image:alt" content="Potret editorial undangan pernikahan Agis dan Febri" />
         <meta property="og:url" content="{{ url()->full() }}" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -189,7 +188,7 @@
             @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         @endif
         <x-inertia::head>
-            <title>Febri & Agis</title>
+            <title>Agis & Febri</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

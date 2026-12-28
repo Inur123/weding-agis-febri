@@ -1,7 +1,8 @@
 @supports not (height: 100svh) {
+    .noir-invitation,
+    .noir-cover,
     .cover-editorial,
-    .cover-visual,
-    .hero-scenic-section {
+    .hero-noir-section {
         min-height: 100vh;
     }
 

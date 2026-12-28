@@ -2,13 +2,13 @@ import { Form, Head } from '@inertiajs/react';
 import { ArrowUpRight, LockKeyhole, MailOpen } from 'lucide-react';
 import { ProtectedText } from '@/components/protected-text';
 import { claim } from '@/routes/undangan';
-import { HeritageScenicPanel } from './invitation-cover';
+import { EditorialScenicPanel } from './invitation-cover';
 import { invitation } from './invitation-data';
 import {
-    HeritageCorner,
-    HeritageOvalMirror,
-    MelatiDivider,
-} from './invitation-javanese';
+    EditorialCorner,
+    EditorialMonogram,
+    EditorialRule,
+} from './invitation-ornaments';
 
 type Props = {
     guestName: string;
@@ -37,71 +37,68 @@ export default function InvitationAccess({
                     href={invitationAssets.compat}
                 />
             </Head>
-            <main className="heritage-invitation">
-                <section className="heritage-cover" aria-label="Akses undangan">
+            <main className="noir-invitation">
+                <section className="noir-cover" aria-label="Akses undangan">
                     <div className="cover-visual">
-                        <HeritageScenicPanel
+                        <EditorialScenicPanel
                             priority
-                            centerContent="portrait"
+                            variant="cover"
                             className="is-in-view"
                         />
-                        <span className="art-caption">
-                            THE WEDDING OF {invitation.monogram.first} &amp;{' '}
-                            {invitation.monogram.second} ·{' '}
-                            {invitation.date.year}
-                        </span>
                     </div>
 
                     <div className="cover-editorial">
-                        <HeritageCorner position="top-left" tone="mauve" />
-                        <HeritageCorner position="top-right" tone="mauve" />
-                        <HeritageCorner position="bottom-left" tone="mauve" />
-                        <HeritageCorner position="bottom-right" tone="mauve" />
+                        <EditorialCorner position="top-left" tone="gold" />
+                        <EditorialCorner position="top-right" tone="gold" />
+                        <EditorialCorner position="bottom-left" tone="gold" />
+                        <EditorialCorner position="bottom-right" tone="gold" />
 
-                        <div className="cover-monogram" aria-hidden="true">
-                            <span>{invitation.monogram.first}</span>
-                            <em>&amp;</em>
-                            <span>{invitation.monogram.second}</span>
+                        <div className="cover-topline">
+                            <span>ISSUE 01</span>
+                            <span>{invitation.date.numericLabel}</span>
                         </div>
 
-                        <div className="cover-mobile-portrait">
-                            <HeritageOvalMirror size="sm" mode="portrait">
-                                <div className="oval-portrait-mask">
-                                    <img
-                                        src={invitation.coupleHeroPhoto.src}
-                                        alt={invitation.coupleHeroPhoto.alt}
-                                        width={invitation.coupleHeroPhoto.width}
-                                        height={
-                                            invitation.coupleHeroPhoto.height
-                                        }
-                                        loading="eager"
-                                        decoding="sync"
-                                    />
-                                </div>
-                            </HeritageOvalMirror>
+                        <div className="cover-mobile-photo">
+                            <img
+                                src={invitation.coverBackdrop.src}
+                                alt={invitation.coverBackdrop.alt}
+                                width={invitation.coverBackdrop.width}
+                                height={invitation.coverBackdrop.height}
+                                loading="eager"
+                                decoding="sync"
+                            />
+                            <span className="cover-mobile-photo__tag">
+                                {invitation.monogram.first} &amp;{' '}
+                                {invitation.monogram.second}
+                            </span>
                         </div>
+
+                        <EditorialMonogram
+                            first={invitation.monogram.first}
+                            second={invitation.monogram.second}
+                            tone="gold"
+                            size="sm"
+                            className="cover-monogram"
+                        />
 
                         <p className="eyebrow">The Wedding Of</p>
 
-                        <h1 className="cover-script-title">
+                        <h1 className="cover-title">
                             <ProtectedText>
                                 {invitation.coupleDisplay.firstShort}
                             </ProtectedText>
-                            <span className="script-amp">&amp;</span>
+                            <span className="editorial-amp">&amp;</span>
                             <ProtectedText>
                                 {invitation.coupleDisplay.secondShort}
                             </ProtectedText>
                         </h1>
 
                         <p className="cover-date-line">
-                            {invitation.date.fullLabel}
+                            {invitation.date.fullLabel} ·{' '}
+                            {invitation.date.cityLabel}
                         </p>
 
-                        <MelatiDivider
-                            tone="mauve"
-                            className="cover-divider"
-                            ambient={false}
-                        />
+                        <EditorialRule tone="gold" className="cover-divider" />
 
                         <div className="guest-card">
                             <p className="guest-card__salutation">
@@ -139,7 +136,7 @@ export default function InvitationAccess({
                                             value={guestSlug}
                                         />
                                         <button
-                                            className="heritage-button"
+                                            className="noir-button noir-button--sheen"
                                             type="submit"
                                             disabled={processing}
                                         >

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import invitationMusicSource from '../../../audio/sarining-kartika.mp3';
+import invitationMusicSource from '../../../audio/light-in-the-dark.mp3';
 
 export const MUSIC_PROGRESS_RADIUS = 22.5;
 export const MUSIC_PROGRESS_CIRCUMFERENCE = 2 * Math.PI * MUSIC_PROGRESS_RADIUS;
@@ -9,6 +9,7 @@ export function useInvitationMusic() {
     const ringRef = useRef<SVGCircleElement | null>(null);
     const startingRef = useRef(false);
     const userPausedRef = useRef(false);
+    const resumeOnVisibleRef = useRef(false);
     const [playing, setPlaying] = useState(false);
     const [starting, setStarting] = useState(false);
     const [error, setError] = useState('');
@@ -46,6 +47,7 @@ export function useInvitationMusic() {
         (options?: { userInitiated?: boolean }) => {
             if (options?.userInitiated) {
                 userPausedRef.current = true;
+                resumeOnVisibleRef.current = false;
             }
             const audio = audioRef.current;
             if (audio) {
@@ -60,12 +62,25 @@ export function useInvitationMusic() {
     );
 
     const start = useCallback(
-        async (options?: { silent?: boolean; force?: boolean }) => {
+        async (options?: {
+            silent?: boolean;
+            force?: boolean;
+            fromGesture?: boolean;
+        }) => {
             const audio = audioRef.current;
-            if (!audio || startingRef.current || !audio.paused) {
+            if (!audio || !audio.paused) {
                 return;
             }
             if (!options?.force && userPausedRef.current) {
+                return;
+            }
+            // Jangan biarkan upaya autoplay latar sebelumnya memblokir ketukan
+            // pengguna asli (click/touchend/Buka Undangan) di Safari/Chrome.
+            if (
+                startingRef.current &&
+                !options?.fromGesture &&
+                !options?.force
+            ) {
                 return;
             }
 
@@ -82,18 +97,24 @@ export function useInvitationMusic() {
                 if (playResult !== undefined) {
                     await playResult;
                 }
-                setPlaying(true);
+                if (audioRef.current === audio) {
+                    setPlaying(true);
+                }
             } catch {
-                audio.pause();
-                setPlaying(false);
-                if (!options?.silent) {
-                    setError(
-                        'Musik belum dapat diputar. Ketuk tombol musik untuk mencoba lagi.',
-                    );
+                if (audioRef.current === audio) {
+                    audio.pause();
+                    setPlaying(false);
+                    if (!options?.silent) {
+                        setError(
+                            'Musik belum dapat diputar. Ketuk tombol musik untuk mencoba lagi.',
+                        );
+                    }
                 }
             } finally {
-                startingRef.current = false;
-                setStarting(false);
+                if (audioRef.current === audio) {
+                    startingRef.current = false;
+                    setStarting(false);
+                }
             }
         },
         [],
@@ -103,7 +124,12 @@ export function useInvitationMusic() {
         const audio = new Audio(invitationMusicSource);
         audio.loop = true;
         audio.preload = 'auto';
-        audio.volume = 0.6;
+        audio.volume = 0.65;
+        audio.setAttribute('playsinline', '');
+        audio.load();
+
+        startingRef.current = false;
+        audioRef.current = audio;
 
         let unlockAttached = false;
 
@@ -112,8 +138,9 @@ export function useInvitationMusic() {
                 return;
             }
             unlockAttached = false;
-            window.removeEventListener('pointerdown', handleFirstGesture, true);
-            window.removeEventListener('touchstart', handleFirstGesture, true);
+            window.removeEventListener('click', handleFirstGesture, true);
+            window.removeEventListener('touchend', handleFirstGesture, true);
+            window.removeEventListener('pointerup', handleFirstGesture, true);
             window.removeEventListener('keydown', handleFirstGesture, true);
         };
 
@@ -129,7 +156,7 @@ export function useInvitationMusic() {
             ) {
                 return;
             }
-            void start({ silent: true });
+            void start({ silent: true, fromGesture: true });
         };
 
         const attachUnlockListeners = () => {
@@ -137,11 +164,15 @@ export function useInvitationMusic() {
                 return;
             }
             unlockAttached = true;
-            window.addEventListener('pointerdown', handleFirstGesture, {
+            window.addEventListener('click', handleFirstGesture, {
                 capture: true,
                 passive: true,
             });
-            window.addEventListener('touchstart', handleFirstGesture, {
+            window.addEventListener('touchend', handleFirstGesture, {
+                capture: true,
+                passive: true,
+            });
+            window.addEventListener('pointerup', handleFirstGesture, {
                 capture: true,
                 passive: true,
             });
@@ -157,40 +188,51 @@ export function useInvitationMusic() {
             setError('');
             syncProgress();
         };
+
         const handlePause = () => {
             setPlaying(false);
             syncProgress();
         };
 
+        const handleCanPlay = () => {
+            if (audio.paused && !userPausedRef.current && !document.hidden) {
+                void start({ silent: true });
+            }
+        };
+
         audio.addEventListener('play', handlePlay);
         audio.addEventListener('pause', handlePause);
+        audio.addEventListener('canplay', handleCanPlay, { once: true });
         audio.addEventListener('timeupdate', syncProgress);
         audio.addEventListener('loadedmetadata', syncProgress);
         audio.addEventListener('durationchange', syncProgress);
         audio.addEventListener('seeked', syncProgress);
-        audioRef.current = audio;
 
         const onVisibilityChange = () => {
             if (document.hidden) {
+                resumeOnVisibleRef.current = !audio.paused;
                 stop();
+            } else if (resumeOnVisibleRef.current && !userPausedRef.current) {
+                resumeOnVisibleRef.current = false;
+                void start({ silent: true });
             }
         };
 
         const onPageHide = () => {
+            resumeOnVisibleRef.current = !audio.paused;
             stop();
         };
 
         document.addEventListener('visibilitychange', onVisibilityChange);
         window.addEventListener('pagehide', onPageHide);
 
-        // Mulai lagu langsung sejak halaman sampul; jika browser memblokir
-        // autoplay bersuara sebelum interaksi pertama, aktifkan pemutaran
-        // otomatis pada sentuhan/klik pertama di mana saja pada halaman.
-        void start({ silent: true }).then(() => {
-            if (audio.paused && !userPausedRef.current) {
-                attachUnlockListeners();
-            }
-        });
+        // Pasang listener interaksi sejak awal sekaligus langsung coba putar
+        // musik otomatis begitu halaman terbuka. Jika browser mengizinkan
+        // autoplay, musik langsung menyala; jika browser memblokir suara
+        // sebelum interaksi pertama (kebijakan iOS Safari/Chrome), sentuhan
+        // atau klik pertama di mana saja langsung memutarnya seketika.
+        attachUnlockListeners();
+        void start({ silent: true });
 
         return () => {
             detachUnlockListeners();
@@ -201,6 +243,7 @@ export function useInvitationMusic() {
             window.removeEventListener('pagehide', onPageHide);
             audio.removeEventListener('play', handlePlay);
             audio.removeEventListener('pause', handlePause);
+            audio.removeEventListener('canplay', handleCanPlay);
             audio.removeEventListener('timeupdate', syncProgress);
             audio.removeEventListener('loadedmetadata', syncProgress);
             audio.removeEventListener('durationchange', syncProgress);
@@ -208,7 +251,10 @@ export function useInvitationMusic() {
             audio.pause();
             audio.removeAttribute('src');
             audio.load();
-            audioRef.current = null;
+            if (audioRef.current === audio) {
+                audioRef.current = null;
+                startingRef.current = false;
+            }
         };
     }, [start, stop, syncProgress]);
 
@@ -236,7 +282,7 @@ export function useInvitationMusic() {
             if (playing) {
                 stop({ userInitiated: true });
             } else {
-                void start({ force: true });
+                void start({ force: true, fromGesture: true });
             }
         },
     };

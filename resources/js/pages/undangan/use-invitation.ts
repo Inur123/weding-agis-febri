@@ -74,13 +74,13 @@ export function useInvitation(
                 });
             }
             window.scrollTo(0, 0);
-            void music.start({ silent: isAuto });
+            void music.start({ silent: isAuto, fromGesture: !isAuto });
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 finishOpening();
                 return;
             }
             setCoverPhase('exiting');
-            timerRef.current = setTimeout(finishOpening, 3150);
+            timerRef.current = setTimeout(finishOpening, 2850);
         },
         [coverPhase, finishOpening, music, openingTracker],
     );
@@ -177,7 +177,14 @@ export function useInvitation(
 
     useEffect(() => {
         if (coverPhase !== 'open') return;
-        const sectionIds = ['beranda', 'mempelai', 'acara', 'galeri', 'ucapan'];
+        const sectionIds = [
+            'beranda',
+            'kisah',
+            'mempelai',
+            'acara',
+            'galeri',
+            'ucapan',
+        ];
         const sections = sectionIds
             .map((id) => ({ id, element: document.getElementById(id) }))
             .filter(

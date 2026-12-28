@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import Favicon from '../../../images/heritage-share.jpg';
+import Favicon from '../../../images/editorial/gallery-02.jpg';
 import { home } from '@/routes';
 import type { AuthLayoutProps } from '@/types';
 

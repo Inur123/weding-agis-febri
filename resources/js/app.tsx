@@ -10,7 +10,7 @@ import AppErrorBoundary from '@/components/app-error-boundary';
 import { initializeTheme } from '@/hooks/use-appearance';
 import { AppLayout, AuthLayout, SettingsLayout } from '@/layouts/lazy-layouts';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Agis & Febri';
 
 window.addEventListener('vite:preloadError', (event) => {
     event.preventDefault();

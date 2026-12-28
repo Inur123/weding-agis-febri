@@ -6,15 +6,15 @@ use Illuminate\Support\Facades\Vite;
 
 final class InvitationAssets
 {
-    public const COVER_IMAGE_SOURCE = 'resources/images/heritage-share.jpg';
+    public const COVER_IMAGE_SOURCE = 'resources/images/editorial/gallery-02.jpg';
 
-    public const FAVICON_SOURCE = 'resources/images/heritage-share.jpg';
+    public const FAVICON_SOURCE = 'resources/images/editorial/gallery-02.jpg';
 
-    public const SHARE_IMAGE_SOURCE = 'resources/images/heritage-share.jpg';
+    public const SHARE_IMAGE_SOURCE = 'resources/images/editorial/gallery-02.jpg';
 
-    private const SCENIC_IMAGE_SOURCE = 'resources/images/heritage-scenic.jpg';
+    private const SCENIC_IMAGE_SOURCE = 'resources/images/editorial/gallery-02.jpg';
 
-    private const COUPLE_PORTRAIT_SOURCE = 'resources/images/prewedding/couple-portrait.jpg';
+    private const COUPLE_PORTRAIT_SOURCE = 'resources/images/editorial/gallery-01.jpg';
 
     private const STYLE_SOURCE = 'resources/css/undangan/style.css';
 
